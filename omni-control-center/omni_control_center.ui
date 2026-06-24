@@ -1,0 +1,2573 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>980</width>
+    <height>640</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>860</width>
+    <height>560</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>Omni Control Center</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QWidget {
+    background: #f1ecdc;
+    color: #3a352f;
+    font-family: "Serif", "DejaVu Serif";
+    font-size: 10pt;
+}
+QFrame#sidebarFrame {
+    background: #ebe4d2;
+    border-right: 1px solid #d8cfbd;
+}
+QFrame#mainFrame {
+    background: #f1ecdc;
+    border: none;
+}
+QFrame#headerFrame {
+    background: transparent;
+    border: none;
+}
+QLabel#sectionTitleLabel {
+    color: #3a352f;
+    font-size: 24pt;
+    font-weight: bold;
+}
+QLabel#sectionSubtitleLabel,
+QLabel[role="muted"],
+QLabel[role="hint"] {
+    color: #6f675d;
+}
+QLabel[role="hint"] {
+    font-size: 9pt;
+}
+QLabel[role="cardTitle"] {
+    color: #6f675d;
+    font-size: 9pt;
+    font-weight: bold;
+}
+QLabel[role="cardValue"] {
+    color: #3a352f;
+    font-size: 13pt;
+    font-weight: bold;
+}
+QLabel[role="sectionHeading"] {
+    color: #3a352f;
+    font-size: 15pt;
+    font-weight: bold;
+}
+QLabel[role="brandTitle"] {
+    color: #800020;
+    font-size: 18pt;
+    font-weight: bold;
+}
+QLabel[role="brandSubtitle"] {
+    color: #6f675d;
+    font-size: 10pt;
+}
+QFrame#contentCardFrame {
+    background: #fbf8ef;
+    border: 1px solid #d8cfbd;
+    border-radius: 3px;
+}
+QFrame[card="true"] {
+    background: #f5f0e4;
+    border: 1px solid #d8cfbd;
+    border-radius: 3px;
+}
+QPushButton {
+    background: #f5f0e4;
+    border: 1px solid #c7bba6;
+    border-radius: 3px;
+    color: #3a352f;
+    padding: 6px 11px;
+    text-align: center;
+}
+QPushButton:hover {
+    background: #ebe4d2;
+    border-color: #b5532f;
+    color: #800020;
+}
+QPushButton:pressed {
+    background: #d8cfbd;
+}
+QPushButton#navHomeButton,
+QPushButton#navApplicationsButton,
+QPushButton#navSystemButton,
+QPushButton#navInspectorButton,
+QPushButton#navNetworkButton,
+QPushButton#navAboutButton {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    color: #3a352f;
+    padding: 7px 8px;
+    text-align: left;
+}
+QPushButton#navHomeButton:hover,
+QPushButton#navApplicationsButton:hover,
+QPushButton#navSystemButton:hover,
+QPushButton#navInspectorButton:hover,
+QPushButton#navNetworkButton:hover,
+QPushButton#navAboutButton:hover {
+    background: #f5f0e4;
+    color: #b5532f;
+}
+QPushButton#navHomeButton:checked,
+QPushButton#navApplicationsButton:checked,
+QPushButton#navSystemButton:checked,
+QPushButton#navInspectorButton:checked,
+QPushButton#navNetworkButton:checked,
+QPushButton#navAboutButton:checked {
+    background: #fbf8ef;
+    border-left: 3px solid #800020;
+    color: #800020;
+    font-weight: bold;
+    padding-left: 5px;
+}
+QLineEdit {
+    background: #fbf8ef;
+    border: 1px solid #c7bba6;
+    border-radius: 3px;
+    padding: 6px 8px;
+    selection-background-color: #b5532f;
+}
+QLineEdit:focus {
+    border-color: #b5532f;
+}
+QTabWidget::pane {
+    background: #fbf8ef;
+    border: 1px solid #d8cfbd;
+    top: -1px;
+}
+QTabBar::tab {
+    background: #ebe4d2;
+    border: 1px solid #d8cfbd;
+    border-bottom: none;
+    color: #3a352f;
+    padding: 7px 14px;
+    min-width: 84px;
+    border-top-left-radius: 2px;
+    border-top-right-radius: 2px;
+}
+QTabBar::tab:selected {
+    background: #fbf8ef;
+    color: #800020;
+    border-top: 3px solid #b5532f;
+    padding-top: 5px;
+}
+QTabBar::tab:hover {
+    color: #b5532f;
+}
+QTableWidget {
+    background: #fbf8ef;
+    alternate-background-color: #f5f0e4;
+    border: 1px solid #d8cfbd;
+    gridline-color: #d8cfbd;
+    selection-background-color: #ebe4d2;
+    selection-color: #3a352f;
+}
+QHeaderView::section {
+    background: #ebe4d2;
+    border: 1px solid #d8cfbd;
+    color: #3a352f;
+    padding: 5px;
+    font-weight: bold;
+}
+QPlainTextEdit,
+QTextEdit {
+    background: #2f2f2f;
+    border: 1px solid #c7bba6;
+    color: #f5f0e4;
+    font-family: "Monospace", "DejaVu Sans Mono";
+    font-size: 10pt;
+    selection-background-color: #800020;
+}</string>
+  </property>
+  <widget class="QWidget" name="centralWidget">
+   <layout class="QHBoxLayout" name="mainHorizontalLayout">
+    <property name="spacing">
+     <number>0</number>
+    </property>
+    <property name="leftMargin">
+     <number>0</number>
+    </property>
+    <property name="topMargin">
+     <number>0</number>
+    </property>
+    <property name="rightMargin">
+     <number>0</number>
+    </property>
+    <property name="bottomMargin">
+     <number>0</number>
+    </property>
+    <item>
+     <widget class="QFrame" name="sidebarFrame">
+      <property name="minimumSize">
+       <size>
+        <width>205</width>
+        <height>0</height>
+       </size>
+      </property>
+      <property name="maximumSize">
+       <size>
+        <width>205</width>
+        <height>16777215</height>
+       </size>
+      </property>
+      <property name="frameShape">
+       <enum>QFrame::NoFrame</enum>
+      </property>
+      <layout class="QVBoxLayout" name="sidebarLayout">
+       <property name="spacing">
+        <number>8</number>
+       </property>
+       <property name="leftMargin">
+        <number>18</number>
+       </property>
+       <property name="topMargin">
+        <number>22</number>
+       </property>
+       <property name="rightMargin">
+        <number>14</number>
+       </property>
+       <property name="bottomMargin">
+        <number>18</number>
+       </property>
+       <item>
+        <layout class="QHBoxLayout" name="brandLayout">
+         <property name="spacing">
+          <number>9</number>
+         </property>
+         <item>
+          <widget class="QLabel" name="sidebarLogoLabel">
+           <property name="minimumSize">
+            <size>
+             <width>34</width>
+             <height>34</height>
+            </size>
+           </property>
+           <property name="maximumSize">
+            <size>
+             <width>34</width>
+             <height>34</height>
+            </size>
+           </property>
+           <property name="pixmap">
+            <pixmap>omni-o-emblem-burgundy.svg</pixmap>
+           </property>
+           <property name="scaledContents">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <layout class="QVBoxLayout" name="brandTextLayout">
+           <property name="spacing">
+            <number>0</number>
+           </property>
+           <item>
+            <widget class="QLabel" name="sidebarTitleLabel">
+             <property name="role" stdset="0">
+              <string>brandTitle</string>
+             </property>
+             <property name="text">
+              <string>Omni</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="sidebarSubtitleLabel">
+             <property name="role" stdset="0">
+              <string>brandSubtitle</string>
+             </property>
+             <property name="text">
+              <string>Control Center</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <spacer name="sidebarTopSpacer">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>16</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QPushButton" name="navHomeButton">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>30</height>
+          </size>
+         </property>
+         <property name="text">
+          <string>Home</string>
+         </property>
+         <property name="flat">
+          <bool>true</bool>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+         <property name="checked">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="navApplicationsButton">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>30</height>
+          </size>
+         </property>
+         <property name="text">
+          <string>Applications</string>
+         </property>
+         <property name="flat">
+          <bool>true</bool>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="navSystemButton">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>30</height>
+          </size>
+         </property>
+         <property name="text">
+          <string>System</string>
+         </property>
+         <property name="flat">
+          <bool>true</bool>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="navInspectorButton">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>30</height>
+          </size>
+         </property>
+         <property name="text">
+          <string>Inspector</string>
+         </property>
+         <property name="flat">
+          <bool>true</bool>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="navNetworkButton">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>30</height>
+          </size>
+         </property>
+         <property name="text">
+          <string>Network</string>
+         </property>
+         <property name="flat">
+          <bool>true</bool>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="navAboutButton">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>30</height>
+          </size>
+         </property>
+         <property name="text">
+          <string>About</string>
+         </property>
+         <property name="flat">
+          <bool>true</bool>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="sidebarNavSpacer">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>40</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QLabel" name="sidebarBuildLabel">
+         <property name="role" stdset="0">
+          <string>hint</string>
+         </property>
+         <property name="text">
+          <string>Omni CLI v0.1</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QFrame" name="mainFrame">
+      <property name="frameShape">
+       <enum>QFrame::NoFrame</enum>
+      </property>
+      <layout class="QVBoxLayout" name="mainVerticalLayout">
+       <property name="spacing">
+        <number>16</number>
+       </property>
+       <property name="leftMargin">
+        <number>26</number>
+       </property>
+       <property name="topMargin">
+        <number>22</number>
+       </property>
+       <property name="rightMargin">
+        <number>26</number>
+       </property>
+       <property name="bottomMargin">
+        <number>24</number>
+       </property>
+       <item>
+        <widget class="QFrame" name="headerFrame">
+         <property name="frameShape">
+          <enum>QFrame::NoFrame</enum>
+         </property>
+         <layout class="QHBoxLayout" name="headerLayout">
+          <property name="spacing">
+           <number>18</number>
+          </property>
+          <property name="leftMargin">
+           <number>0</number>
+          </property>
+          <property name="topMargin">
+           <number>0</number>
+          </property>
+          <property name="rightMargin">
+           <number>0</number>
+          </property>
+          <property name="bottomMargin">
+           <number>0</number>
+          </property>
+          <item>
+           <layout class="QVBoxLayout" name="headerTextLayout">
+            <property name="spacing">
+             <number>2</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="sectionTitleLabel">
+              <property name="text">
+               <string>Home</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="sectionSubtitleLabel">
+              <property name="text">
+               <string>System overview and quick access</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <spacer name="headerSpacer">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QLineEdit" name="searchLineEdit">
+            <property name="minimumSize">
+             <size>
+              <width>230</width>
+              <height>32</height>
+             </size>
+            </property>
+            <property name="maximumSize">
+             <size>
+              <width>280</width>
+              <height>32</height>
+             </size>
+            </property>
+            <property name="placeholderText">
+             <string>Search settings...</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QFrame" name="contentCardFrame">
+         <property name="frameShape">
+          <enum>QFrame::StyledPanel</enum>
+         </property>
+         <layout class="QVBoxLayout" name="contentCardLayout">
+          <property name="spacing">
+           <number>0</number>
+          </property>
+          <property name="leftMargin">
+           <number>14</number>
+          </property>
+          <property name="topMargin">
+           <number>14</number>
+          </property>
+          <property name="rightMargin">
+           <number>14</number>
+          </property>
+          <property name="bottomMargin">
+           <number>14</number>
+          </property>
+          <item>
+           <widget class="QStackedWidget" name="mainStackedWidget">
+            <property name="currentIndex">
+             <number>0</number>
+            </property>
+            <widget class="QWidget" name="homePage">
+             <layout class="QVBoxLayout" name="homePageLayout">
+              <property name="leftMargin">
+               <number>0</number>
+              </property>
+              <property name="topMargin">
+               <number>0</number>
+              </property>
+              <property name="rightMargin">
+               <number>0</number>
+              </property>
+              <property name="bottomMargin">
+               <number>0</number>
+              </property>
+              <item>
+               <widget class="QTabWidget" name="homeTabs">
+                <property name="currentIndex">
+                 <number>0</number>
+                </property>
+                <widget class="QWidget" name="homeOverviewTab">
+                 <attribute name="title">
+                  <string>Overview</string>
+                 </attribute>
+                 <layout class="QVBoxLayout" name="homeOverviewLayout">
+                  <property name="spacing">
+                   <number>14</number>
+                  </property>
+                  <property name="leftMargin">
+                   <number>16</number>
+                  </property>
+                  <property name="topMargin">
+                   <number>16</number>
+                  </property>
+                  <property name="rightMargin">
+                   <number>16</number>
+                  </property>
+                  <property name="bottomMargin">
+                   <number>16</number>
+                  </property>
+                  <item>
+                   <layout class="QGridLayout" name="homeOverviewGrid">
+                    <property name="horizontalSpacing">
+                     <number>12</number>
+                    </property>
+                    <property name="verticalSpacing">
+                     <number>12</number>
+                    </property>
+                    <item row="0" column="0">
+                     <widget class="QFrame" name="homeDeviceCard">
+                      <property name="card" stdset="0">
+                       <bool>true</bool>
+                      </property>
+                      <property name="frameShape">
+                       <enum>QFrame::StyledPanel</enum>
+                      </property>
+                      <layout class="QVBoxLayout" name="homeDeviceCardLayout">
+                       <item>
+                        <widget class="QLabel" name="homeDeviceTitleLabel">
+                         <property name="role" stdset="0">
+                          <string>cardTitle</string>
+                         </property>
+                         <property name="text">
+                          <string>Device</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QLabel" name="homeDeviceValueLabel">
+                         <property name="role" stdset="0">
+                          <string>cardValue</string>
+                         </property>
+                         <property name="text">
+                          <string>omni</string>
+                         </property>
+                        </widget>
+                       </item>
+                      </layout>
+                     </widget>
+                    </item>
+                    <item row="0" column="1">
+                     <widget class="QFrame" name="homeOSCard">
+                      <property name="card" stdset="0">
+                       <bool>true</bool>
+                      </property>
+                      <property name="frameShape">
+                       <enum>QFrame::StyledPanel</enum>
+                      </property>
+                      <layout class="QVBoxLayout" name="homeOSCardLayout">
+                       <item>
+                        <widget class="QLabel" name="homeOSTitleLabel">
+                         <property name="role" stdset="0">
+                          <string>cardTitle</string>
+                         </property>
+                         <property name="text">
+                          <string>OS</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QLabel" name="homeOSValueLabel">
+                         <property name="role" stdset="0">
+                          <string>cardValue</string>
+                         </property>
+                         <property name="text">
+                          <string>Omni OS</string>
+                         </property>
+                         <property name="wordWrap">
+                          <bool>true</bool>
+                         </property>
+                        </widget>
+                       </item>
+                      </layout>
+                     </widget>
+                    </item>
+                    <item row="0" column="2">
+                     <widget class="QFrame" name="homeBaseCard">
+                      <property name="card" stdset="0">
+                       <bool>true</bool>
+                      </property>
+                      <property name="frameShape">
+                       <enum>QFrame::StyledPanel</enum>
+                      </property>
+                      <layout class="QVBoxLayout" name="homeBaseCardLayout">
+                       <item>
+                        <widget class="QLabel" name="homeBaseTitleLabel">
+                         <property name="role" stdset="0">
+                          <string>cardTitle</string>
+                         </property>
+                         <property name="text">
+                          <string>Base</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QLabel" name="homeBaseValueLabel">
+                         <property name="role" stdset="0">
+                          <string>cardValue</string>
+                         </property>
+                         <property name="text">
+                          <string>Debian 12 Bookworm i386</string>
+                         </property>
+                         <property name="wordWrap">
+                          <bool>true</bool>
+                         </property>
+                        </widget>
+                       </item>
+                      </layout>
+                     </widget>
+                    </item>
+                    <item row="1" column="0">
+                     <widget class="QFrame" name="homeDesktopCard">
+                      <property name="card" stdset="0">
+                       <bool>true</bool>
+                      </property>
+                      <property name="frameShape">
+                       <enum>QFrame::StyledPanel</enum>
+                      </property>
+                      <layout class="QVBoxLayout" name="homeDesktopCardLayout">
+                       <item>
+                        <widget class="QLabel" name="homeDesktopTitleLabel">
+                         <property name="role" stdset="0">
+                          <string>cardTitle</string>
+                         </property>
+                         <property name="text">
+                          <string>Desktop</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QLabel" name="homeDesktopValueLabel">
+                         <property name="role" stdset="0">
+                          <string>cardValue</string>
+                         </property>
+                         <property name="text">
+                          <string>XFCE</string>
+                         </property>
+                        </widget>
+                       </item>
+                      </layout>
+                     </widget>
+                    </item>
+                    <item row="1" column="1">
+                     <widget class="QFrame" name="homeUserCard">
+                      <property name="card" stdset="0">
+                       <bool>true</bool>
+                      </property>
+                      <property name="frameShape">
+                       <enum>QFrame::StyledPanel</enum>
+                      </property>
+                      <layout class="QVBoxLayout" name="homeUserCardLayout">
+                       <item>
+                        <widget class="QLabel" name="homeUserTitleLabel">
+                         <property name="role" stdset="0">
+                          <string>cardTitle</string>
+                         </property>
+                         <property name="text">
+                          <string>User</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QLabel" name="homeUserValueLabel">
+                         <property name="role" stdset="0">
+                          <string>cardValue</string>
+                         </property>
+                         <property name="text">
+                          <string>prime</string>
+                         </property>
+                        </widget>
+                       </item>
+                      </layout>
+                     </widget>
+                    </item>
+                    <item row="1" column="2">
+                     <widget class="QFrame" name="homeStatusCard">
+                      <property name="card" stdset="0">
+                       <bool>true</bool>
+                      </property>
+                      <property name="frameShape">
+                       <enum>QFrame::StyledPanel</enum>
+                      </property>
+                      <layout class="QVBoxLayout" name="homeStatusCardLayout">
+                       <item>
+                        <widget class="QLabel" name="homeStatusTitleLabel">
+                         <property name="role" stdset="0">
+                          <string>cardTitle</string>
+                         </property>
+                         <property name="text">
+                          <string>Status</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QLabel" name="homeStatusValueLabel">
+                         <property name="role" stdset="0">
+                          <string>cardValue</string>
+                         </property>
+                         <property name="text">
+                          <string>Ready</string>
+                         </property>
+                         <property name="wordWrap">
+                          <bool>true</bool>
+                         </property>
+                        </widget>
+                       </item>
+                      </layout>
+                     </widget>
+                    </item>
+                   </layout>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="homeOverviewNoteLabel">
+                    <property name="role" stdset="0">
+                     <string>muted</string>
+                    </property>
+                    <property name="text">
+                     <string>Omni is designed to make system behavior easier to understand while staying lightweight enough for older machines.</string>
+                    </property>
+                    <property name="wordWrap">
+                     <bool>true</bool>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <spacer name="homeOverviewBottomSpacer">
+                    <property name="orientation">
+                     <enum>Qt::Vertical</enum>
+                    </property>
+                    <property name="sizeHint" stdset="0">
+                     <size>
+                      <width>20</width>
+                      <height>40</height>
+                     </size>
+                    </property>
+                   </spacer>
+                  </item>
+                 </layout>
+                </widget>
+                <widget class="QWidget" name="homeQuickActionsTab">
+                 <attribute name="title">
+                  <string>Quick Actions</string>
+                 </attribute>
+                 <layout class="QVBoxLayout" name="homeQuickActionsLayout">
+                  <property name="spacing">
+                   <number>12</number>
+                  </property>
+                  <property name="leftMargin">
+                   <number>16</number>
+                  </property>
+                  <property name="topMargin">
+                   <number>16</number>
+                  </property>
+                  <property name="rightMargin">
+                   <number>16</number>
+                  </property>
+                  <property name="bottomMargin">
+                   <number>16</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="quickActionsHeadingLabel">
+                    <property name="role" stdset="0">
+                     <string>sectionHeading</string>
+                    </property>
+                    <property name="text">
+                     <string>Common tasks</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <layout class="QGridLayout" name="quickActionsGrid">
+                    <property name="horizontalSpacing">
+                     <number>12</number>
+                    </property>
+                    <property name="verticalSpacing">
+                     <number>12</number>
+                    </property>
+                    <item row="0" column="0">
+                     <widget class="QPushButton" name="homeUpdateButton">
+                      <property name="minimumSize">
+                       <size>
+                        <width>0</width>
+                        <height>38</height>
+                       </size>
+                      </property>
+                      <property name="text">
+                       <string>Update system</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="0" column="1">
+                     <widget class="QPushButton" name="homeOpenInspectorButton">
+                      <property name="minimumSize">
+                       <size>
+                        <width>0</width>
+                        <height>38</height>
+                       </size>
+                      </property>
+                      <property name="text">
+                       <string>Open process inspector</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="1" column="0">
+                     <widget class="QPushButton" name="homeOpenTerminalButton">
+                      <property name="minimumSize">
+                       <size>
+                        <width>0</width>
+                        <height>38</height>
+                       </size>
+                      </property>
+                      <property name="text">
+                       <string>Open terminal</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="1" column="1">
+                     <widget class="QPushButton" name="homeRefreshInfoButton">
+                      <property name="minimumSize">
+                       <size>
+                        <width>0</width>
+                        <height>38</height>
+                       </size>
+                      </property>
+                      <property name="text">
+                       <string>Refresh system info</string>
+                      </property>
+                     </widget>
+                    </item>
+                   </layout>
+                  </item>
+                  <item>
+                   <spacer name="quickActionsSpacer">
+                    <property name="orientation">
+                     <enum>Qt::Vertical</enum>
+                    </property>
+                    <property name="sizeHint" stdset="0">
+                     <size>
+                      <width>20</width>
+                      <height>40</height>
+                     </size>
+                    </property>
+                   </spacer>
+                  </item>
+                 </layout>
+                </widget>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+            <widget class="QWidget" name="applicationsPage">
+             <layout class="QVBoxLayout" name="applicationsPageLayout">
+              <property name="leftMargin">
+               <number>0</number>
+              </property>
+              <property name="topMargin">
+               <number>0</number>
+              </property>
+              <property name="rightMargin">
+               <number>0</number>
+              </property>
+              <property name="bottomMargin">
+               <number>0</number>
+              </property>
+              <item>
+               <widget class="QTabWidget" name="applicationsTabs">
+                <property name="currentIndex">
+                 <number>0</number>
+                </property>
+                <widget class="QWidget" name="installedAppsTab">
+                 <attribute name="title">
+                  <string>Installed</string>
+                 </attribute>
+                 <layout class="QVBoxLayout" name="installedAppsLayout">
+                  <property name="leftMargin">
+                   <number>16</number>
+                  </property>
+                  <property name="topMargin">
+                   <number>16</number>
+                  </property>
+                  <property name="rightMargin">
+                   <number>16</number>
+                  </property>
+                  <property name="bottomMargin">
+                   <number>16</number>
+                  </property>
+                  <item>
+                   <widget class="QTableWidget" name="installedAppsTable">
+                    <property name="alternatingRowColors">
+                     <bool>true</bool>
+                    </property>
+                    <property name="selectionBehavior">
+                     <enum>QAbstractItemView::SelectRows</enum>
+                    </property>
+                    <property name="editTriggers">
+                     <set>QAbstractItemView::NoEditTriggers</set>
+                    </property>
+                    <property name="rowCount">
+                     <number>6</number>
+                    </property>
+                    <property name="columnCount">
+                     <number>3</number>
+                    </property>
+                    <attribute name="horizontalHeaderStretchLastSection">
+                     <bool>true</bool>
+                    </attribute>
+                    <attribute name="verticalHeaderVisible">
+                     <bool>false</bool>
+                    </attribute>
+                    <column>
+                     <property name="text">
+                      <string>Application</string>
+                     </property>
+                    </column>
+                    <column>
+                     <property name="text">
+                      <string>Role</string>
+                     </property>
+                    </column>
+                    <column>
+                     <property name="text">
+                      <string>Status</string>
+                     </property>
+                    </column>
+                    <item row="0" column="0">
+                     <property name="text">
+                      <string>NetSurf GTK</string>
+                     </property>
+                    </item>
+                    <item row="0" column="1">
+                     <property name="text">
+                      <string>Browser</string>
+                     </property>
+                    </item>
+                    <item row="0" column="2">
+                     <property name="text">
+                      <string>Installed</string>
+                     </property>
+                    </item>
+                    <item row="1" column="0">
+                     <property name="text">
+                      <string>Thunar</string>
+                     </property>
+                    </item>
+                    <item row="1" column="1">
+                     <property name="text">
+                      <string>File manager</string>
+                     </property>
+                    </item>
+                    <item row="1" column="2">
+                     <property name="text">
+                      <string>Installed</string>
+                     </property>
+                    </item>
+                    <item row="2" column="0">
+                     <property name="text">
+                      <string>Mousepad</string>
+                     </property>
+                    </item>
+                    <item row="2" column="1">
+                     <property name="text">
+                      <string>Text editor</string>
+                     </property>
+                    </item>
+                    <item row="2" column="2">
+                     <property name="text">
+                      <string>Installed</string>
+                     </property>
+                    </item>
+                    <item row="3" column="0">
+                     <property name="text">
+                      <string>Ristretto</string>
+                     </property>
+                    </item>
+                    <item row="3" column="1">
+                     <property name="text">
+                      <string>Image viewer</string>
+                     </property>
+                    </item>
+                    <item row="3" column="2">
+                     <property name="text">
+                      <string>Installed</string>
+                     </property>
+                    </item>
+                    <item row="4" column="0">
+                     <property name="text">
+                      <string>Atril</string>
+                     </property>
+                    </item>
+                    <item row="4" column="1">
+                     <property name="text">
+                      <string>PDF viewer</string>
+                     </property>
+                    </item>
+                    <item row="4" column="2">
+                     <property name="text">
+                      <string>Installed</string>
+                     </property>
+                    </item>
+                    <item row="5" column="0">
+                     <property name="text">
+                      <string>Xarchiver</string>
+                     </property>
+                    </item>
+                    <item row="5" column="1">
+                     <property name="text">
+                      <string>Archive manager</string>
+                     </property>
+                    </item>
+                    <item row="5" column="2">
+                     <property name="text">
+                      <string>Installed</string>
+                     </property>
+                    </item>
+                   </widget>
+                  </item>
+                 </layout>
+                </widget>
+                <widget class="QWidget" name="availableAppsTab">
+                 <attribute name="title">
+                  <string>Available</string>
+                 </attribute>
+                 <layout class="QVBoxLayout" name="availableAppsLayout">
+                  <property name="spacing">
+                   <number>10</number>
+                  </property>
+                  <property name="leftMargin">
+                   <number>16</number>
+                  </property>
+                  <property name="topMargin">
+                   <number>16</number>
+                  </property>
+                  <property name="rightMargin">
+                   <number>16</number>
+                  </property>
+                  <property name="bottomMargin">
+                   <number>16</number>
+                  </property>
+                  <item>
+                   <widget class="QFrame" name="availableBrowserCard">
+                    <property name="card" stdset="0">
+                     <bool>true</bool>
+                    </property>
+                    <layout class="QHBoxLayout" name="availableBrowserLayout">
+                     <item>
+                      <layout class="QVBoxLayout" name="availableBrowserTextLayout">
+                       <item>
+                        <widget class="QLabel" name="availableBrowserTitleLabel">
+                         <property name="role" stdset="0">
+                          <string>cardTitle</string>
+                         </property>
+                         <property name="text">
+                          <string>Browser</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QLabel" name="availableBrowserRoleLabel">
+                         <property name="role" stdset="0">
+                          <string>muted</string>
+                         </property>
+                         <property name="text">
+                          <string>Lightweight web browsing</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QLabel" name="availableBrowserHintLabel">
+                         <property name="role" stdset="0">
+                          <string>hint</string>
+                         </property>
+                         <property name="text">
+                          <string>omni install netsurf-gtk</string>
+                         </property>
+                        </widget>
+                       </item>
+                      </layout>
+                     </item>
+                     <item>
+                      <widget class="QPushButton" name="installBrowserButton">
+                       <property name="text">
+                        <string>Install</string>
+                       </property>
+                      </widget>
+                     </item>
+                    </layout>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QFrame" name="availableOfficeCard">
+                    <property name="card" stdset="0">
+                     <bool>true</bool>
+                    </property>
+                    <layout class="QHBoxLayout" name="availableOfficeLayout">
+                     <item>
+                      <layout class="QVBoxLayout" name="availableOfficeTextLayout">
+                       <item>
+                        <widget class="QLabel" name="availableOfficeTitleLabel">
+                         <property name="role" stdset="0">
+                          <string>cardTitle</string>
+                         </property>
+                         <property name="text">
+                          <string>Office tools</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QLabel" name="availableOfficeRoleLabel">
+                         <property name="role" stdset="0">
+                          <string>muted</string>
+                         </property>
+                         <property name="text">
+                          <string>Documents and simple productivity</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QLabel" name="availableOfficeHintLabel">
+                         <property name="role" stdset="0">
+                          <string>hint</string>
+                         </property>
+                         <property name="text">
+                          <string>omni install abiword gnumeric</string>
+                         </property>
+                        </widget>
+                       </item>
+                      </layout>
+                     </item>
+                     <item>
+                      <widget class="QPushButton" name="installOfficeButton">
+                       <property name="text">
+                        <string>Install</string>
+                       </property>
+                      </widget>
+                     </item>
+                    </layout>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QFrame" name="availableMediaCard">
+                    <property name="card" stdset="0">
+                     <bool>true</bool>
+                    </property>
+                    <layout class="QHBoxLayout" name="availableMediaLayout">
+                     <item>
+                      <layout class="QVBoxLayout" name="availableMediaTextLayout">
+                       <item>
+                        <widget class="QLabel" name="availableMediaTitleLabel">
+                         <property name="role" stdset="0">
+                          <string>cardTitle</string>
+                         </property>
+                         <property name="text">
+                          <string>Media player</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QLabel" name="availableMediaRoleLabel">
+                         <property name="role" stdset="0">
+                          <string>muted</string>
+                         </property>
+                         <property name="text">
+                          <string>Audio and video playback</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QLabel" name="availableMediaHintLabel">
+                         <property name="role" stdset="0">
+                          <string>hint</string>
+                         </property>
+                         <property name="text">
+                          <string>omni install parole</string>
+                         </property>
+                        </widget>
+                       </item>
+                      </layout>
+                     </item>
+                     <item>
+                      <widget class="QPushButton" name="installMediaButton">
+                       <property name="text">
+                        <string>Install</string>
+                       </property>
+                      </widget>
+                     </item>
+                    </layout>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QFrame" name="availableCodeCard">
+                    <property name="card" stdset="0">
+                     <bool>true</bool>
+                    </property>
+                    <layout class="QHBoxLayout" name="availableCodeLayout">
+                     <item>
+                      <layout class="QVBoxLayout" name="availableCodeTextLayout">
+                       <item>
+                        <widget class="QLabel" name="availableCodeTitleLabel">
+                         <property name="role" stdset="0">
+                          <string>cardTitle</string>
+                         </property>
+                         <property name="text">
+                          <string>Code editor</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QLabel" name="availableCodeRoleLabel">
+                         <property name="role" stdset="0">
+                          <string>muted</string>
+                         </property>
+                         <property name="text">
+                          <string>Editing scripts and configuration</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QLabel" name="availableCodeHintLabel">
+                         <property name="role" stdset="0">
+                          <string>hint</string>
+                         </property>
+                         <property name="text">
+                          <string>omni install geany</string>
+                         </property>
+                        </widget>
+                       </item>
+                      </layout>
+                     </item>
+                     <item>
+                      <widget class="QPushButton" name="installCodeButton">
+                       <property name="text">
+                        <string>Install</string>
+                       </property>
+                      </widget>
+                     </item>
+                    </layout>
+                   </widget>
+                  </item>
+                  <item>
+                   <spacer name="availableAppsSpacer">
+                    <property name="orientation">
+                     <enum>Qt::Vertical</enum>
+                    </property>
+                    <property name="sizeHint" stdset="0">
+                     <size>
+                      <width>20</width>
+                      <height>20</height>
+                     </size>
+                    </property>
+                   </spacer>
+                  </item>
+                 </layout>
+                </widget>
+                <widget class="QWidget" name="updatesTab">
+                 <attribute name="title">
+                  <string>Updates</string>
+                 </attribute>
+                 <layout class="QVBoxLayout" name="updatesLayout">
+                  <property name="leftMargin">
+                   <number>16</number>
+                  </property>
+                  <property name="topMargin">
+                   <number>16</number>
+                  </property>
+                  <property name="rightMargin">
+                   <number>16</number>
+                  </property>
+                  <property name="bottomMargin">
+                   <number>16</number>
+                  </property>
+                  <item>
+                   <widget class="QFrame" name="updatesStatusCard">
+                    <property name="card" stdset="0">
+                     <bool>true</bool>
+                    </property>
+                    <layout class="QVBoxLayout" name="updatesStatusCardLayout">
+                     <item>
+                      <widget class="QLabel" name="updatesTitleLabel">
+                       <property name="role" stdset="0">
+                        <string>sectionHeading</string>
+                       </property>
+                       <property name="text">
+                        <string>System update status</string>
+                       </property>
+                      </widget>
+                     </item>
+                     <item>
+                      <layout class="QHBoxLayout" name="updatesStatusRowLayout">
+                       <item>
+                        <widget class="QLabel" name="updatesStatusLabel">
+                         <property name="role" stdset="0">
+                          <string>cardValue</string>
+                         </property>
+                         <property name="text">
+                          <string>Not checked</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <spacer name="updatesStatusSpacer">
+                         <property name="orientation">
+                          <enum>Qt::Horizontal</enum>
+                         </property>
+                         <property name="sizeHint" stdset="0">
+                          <size>
+                           <width>40</width>
+                           <height>20</height>
+                          </size>
+                         </property>
+                        </spacer>
+                       </item>
+                       <item>
+                        <widget class="QPushButton" name="checkUpdatesButton">
+                         <property name="text">
+                          <string>Check for updates</string>
+                         </property>
+                        </widget>
+                       </item>
+                      </layout>
+                     </item>
+                     <item>
+                      <widget class="QLabel" name="updatesCommandHintLabel">
+                       <property name="role" stdset="0">
+                        <string>hint</string>
+                       </property>
+                       <property name="text">
+                        <string>omni update</string>
+                       </property>
+                      </widget>
+                     </item>
+                    </layout>
+                   </widget>
+                  </item>
+                  <item>
+                   <spacer name="updatesSpacer">
+                    <property name="orientation">
+                     <enum>Qt::Vertical</enum>
+                    </property>
+                    <property name="sizeHint" stdset="0">
+                     <size>
+                      <width>20</width>
+                      <height>40</height>
+                     </size>
+                    </property>
+                   </spacer>
+                  </item>
+                 </layout>
+                </widget>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+            <widget class="QWidget" name="systemPage">
+             <layout class="QVBoxLayout" name="systemPageLayout">
+              <property name="leftMargin">
+               <number>0</number>
+              </property>
+              <property name="topMargin">
+               <number>0</number>
+              </property>
+              <property name="rightMargin">
+               <number>0</number>
+              </property>
+              <property name="bottomMargin">
+               <number>0</number>
+              </property>
+              <item>
+               <widget class="QTabWidget" name="systemTabs">
+                <property name="currentIndex">
+                 <number>0</number>
+                </property>
+                <widget class="QWidget" name="performanceTab">
+                 <attribute name="title">
+                  <string>Performance</string>
+                 </attribute>
+                 <layout class="QVBoxLayout" name="performanceLayout">
+                  <property name="spacing">
+                   <number>14</number>
+                  </property>
+                  <property name="leftMargin">
+                   <number>16</number>
+                  </property>
+                  <property name="topMargin">
+                   <number>16</number>
+                  </property>
+                  <property name="rightMargin">
+                   <number>16</number>
+                  </property>
+                  <property name="bottomMargin">
+                   <number>16</number>
+                  </property>
+                  <item>
+                   <layout class="QGridLayout" name="performanceMetricGrid">
+                    <property name="horizontalSpacing">
+                     <number>12</number>
+                    </property>
+                    <property name="verticalSpacing">
+                     <number>12</number>
+                    </property>
+                    <item row="0" column="0">
+                     <widget class="QFrame" name="ramMetricCard">
+                      <property name="card" stdset="0">
+                       <bool>true</bool>
+                      </property>
+                      <layout class="QVBoxLayout" name="ramMetricLayout">
+                       <item>
+                        <widget class="QLabel" name="ramUsageTitleLabel">
+                         <property name="role" stdset="0">
+                          <string>cardTitle</string>
+                         </property>
+                         <property name="text">
+                          <string>RAM usage</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QLabel" name="ramUsageValueLabel">
+                         <property name="role" stdset="0">
+                          <string>cardValue</string>
+                         </property>
+                         <property name="text">
+                          <string>Unavailable</string>
+                         </property>
+                        </widget>
+                       </item>
+                      </layout>
+                     </widget>
+                    </item>
+                    <item row="0" column="1">
+                     <widget class="QFrame" name="cpuMetricCard">
+                      <property name="card" stdset="0">
+                       <bool>true</bool>
+                      </property>
+                      <layout class="QVBoxLayout" name="cpuMetricLayout">
+                       <item>
+                        <widget class="QLabel" name="cpuUsageTitleLabel">
+                         <property name="role" stdset="0">
+                          <string>cardTitle</string>
+                         </property>
+                         <property name="text">
+                          <string>CPU usage</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QLabel" name="cpuUsageValueLabel">
+                         <property name="role" stdset="0">
+                          <string>cardValue</string>
+                         </property>
+                         <property name="text">
+                          <string>Unavailable</string>
+                         </property>
+                        </widget>
+                       </item>
+                      </layout>
+                     </widget>
+                    </item>
+                    <item row="1" column="0">
+                     <widget class="QFrame" name="diskMetricCard">
+                      <property name="card" stdset="0">
+                       <bool>true</bool>
+                      </property>
+                      <layout class="QVBoxLayout" name="diskMetricLayout">
+                       <item>
+                        <widget class="QLabel" name="diskUsageTitleLabel">
+                         <property name="role" stdset="0">
+                          <string>cardTitle</string>
+                         </property>
+                         <property name="text">
+                          <string>Disk usage</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QLabel" name="diskUsageValueLabel">
+                         <property name="role" stdset="0">
+                          <string>cardValue</string>
+                         </property>
+                         <property name="text">
+                          <string>Unavailable</string>
+                         </property>
+                        </widget>
+                       </item>
+                      </layout>
+                     </widget>
+                    </item>
+                    <item row="1" column="1">
+                     <widget class="QFrame" name="uptimeMetricCard">
+                      <property name="card" stdset="0">
+                       <bool>true</bool>
+                      </property>
+                      <layout class="QVBoxLayout" name="uptimeMetricLayout">
+                       <item>
+                        <widget class="QLabel" name="uptimeTitleLabel">
+                         <property name="role" stdset="0">
+                          <string>cardTitle</string>
+                         </property>
+                         <property name="text">
+                          <string>Uptime</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QLabel" name="uptimeValueLabel">
+                         <property name="role" stdset="0">
+                          <string>cardValue</string>
+                         </property>
+                         <property name="text">
+                          <string>Unavailable</string>
+                         </property>
+                        </widget>
+                       </item>
+                      </layout>
+                     </widget>
+                    </item>
+                   </layout>
+                  </item>
+                  <item>
+                   <spacer name="performanceSpacer">
+                    <property name="orientation">
+                     <enum>Qt::Vertical</enum>
+                    </property>
+                    <property name="sizeHint" stdset="0">
+                     <size>
+                      <width>20</width>
+                      <height>40</height>
+                     </size>
+                    </property>
+                   </spacer>
+                  </item>
+                 </layout>
+                </widget>
+                <widget class="QWidget" name="bootTab">
+                 <attribute name="title">
+                  <string>Boot</string>
+                 </attribute>
+                 <layout class="QVBoxLayout" name="bootLayout">
+                  <property name="spacing">
+                   <number>9</number>
+                  </property>
+                  <property name="leftMargin">
+                   <number>16</number>
+                  </property>
+                  <property name="topMargin">
+                   <number>16</number>
+                  </property>
+                  <property name="rightMargin">
+                   <number>16</number>
+                  </property>
+                  <property name="bottomMargin">
+                   <number>16</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="bootNotesHeadingLabel">
+                    <property name="role" stdset="0">
+                     <string>sectionHeading</string>
+                    </property>
+                    <property name="text">
+                     <string>Startup</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QFrame" name="bootTimeCard">
+                    <property name="card" stdset="0">
+                     <bool>true</bool>
+                    </property>
+                    <layout class="QHBoxLayout" name="bootTimeLayout">
+                     <property name="spacing">
+                      <number>12</number>
+                     </property>
+                     <item>
+                      <widget class="QLabel" name="bootTimeTitleLabel">
+                       <property name="role" stdset="0">
+                        <string>cardTitle</string>
+                       </property>
+                       <property name="text">
+                        <string>Boot time</string>
+                       </property>
+                      </widget>
+                     </item>
+                     <item>
+                      <widget class="QLabel" name="bootTimeValueLabel">
+                       <property name="role" stdset="0">
+                        <string>cardValue</string>
+                       </property>
+                       <property name="text">
+                        <string>Not checked</string>
+                       </property>
+                       <property name="wordWrap">
+                        <bool>true</bool>
+                       </property>
+                      </widget>
+                     </item>
+                     <item>
+                      <spacer name="bootTimeSpacer">
+                       <property name="orientation">
+                        <enum>Qt::Horizontal</enum>
+                       </property>
+                       <property name="sizeHint" stdset="0">
+                        <size>
+                         <width>40</width>
+                         <height>20</height>
+                        </size>
+                       </property>
+                      </spacer>
+                     </item>
+                    </layout>
+                   </widget>
+                  </item>
+                  <item>
+                   <spacer name="bootSpacer">
+                    <property name="orientation">
+                     <enum>Qt::Vertical</enum>
+                    </property>
+                    <property name="sizeHint" stdset="0">
+                     <size>
+                      <width>20</width>
+                      <height>40</height>
+                     </size>
+                    </property>
+                   </spacer>
+                  </item>
+                 </layout>
+                </widget>
+                <widget class="QWidget" name="servicesTab">
+                 <attribute name="title">
+                  <string>Services</string>
+                 </attribute>
+                 <layout class="QVBoxLayout" name="servicesLayout">
+                  <property name="leftMargin">
+                   <number>16</number>
+                  </property>
+                  <property name="topMargin">
+                   <number>16</number>
+                  </property>
+                  <property name="rightMargin">
+                   <number>16</number>
+                  </property>
+                  <property name="bottomMargin">
+                   <number>16</number>
+                  </property>
+                  <item>
+                   <widget class="QTableWidget" name="servicesTable">
+                    <property name="alternatingRowColors">
+                     <bool>true</bool>
+                    </property>
+                    <property name="selectionBehavior">
+                     <enum>QAbstractItemView::SelectRows</enum>
+                    </property>
+                    <property name="editTriggers">
+                     <set>QAbstractItemView::NoEditTriggers</set>
+                    </property>
+                    <property name="rowCount">
+                     <number>4</number>
+                    </property>
+                    <property name="columnCount">
+                     <number>3</number>
+                    </property>
+                    <attribute name="horizontalHeaderStretchLastSection">
+                     <bool>true</bool>
+                    </attribute>
+                    <attribute name="verticalHeaderVisible">
+                     <bool>false</bool>
+                    </attribute>
+                    <column>
+                     <property name="text">
+                      <string>Service</string>
+                     </property>
+                    </column>
+                    <column>
+                     <property name="text">
+                      <string>Purpose</string>
+                     </property>
+                    </column>
+                    <column>
+                     <property name="text">
+                      <string>Status</string>
+                     </property>
+                    </column>
+                    <item row="0" column="0">
+                     <property name="text">
+                      <string>NetworkManager</string>
+                     </property>
+                    </item>
+                    <item row="0" column="1">
+                     <property name="text">
+                      <string>Ethernet/Wi-Fi management</string>
+                     </property>
+                    </item>
+                    <item row="0" column="2">
+                     <property name="text">
+                      <string>enabled</string>
+                     </property>
+                    </item>
+                    <item row="1" column="0">
+                     <property name="text">
+                      <string>LightDM</string>
+                     </property>
+                    </item>
+                    <item row="1" column="1">
+                     <property name="text">
+                      <string>Graphical login/session</string>
+                     </property>
+                    </item>
+                    <item row="1" column="2">
+                     <property name="text">
+                      <string>enabled</string>
+                     </property>
+                    </item>
+                    <item row="2" column="0">
+                     <property name="text">
+                      <string>Plymouth</string>
+                     </property>
+                    </item>
+                    <item row="2" column="1">
+                     <property name="text">
+                      <string>Boot splash</string>
+                     </property>
+                    </item>
+                    <item row="2" column="2">
+                     <property name="text">
+                      <string>enabled</string>
+                     </property>
+                    </item>
+                    <item row="3" column="0">
+                     <property name="text">
+                      <string>ModemManager</string>
+                     </property>
+                    </item>
+                    <item row="3" column="1">
+                     <property name="text">
+                      <string>Mobile broadband support</string>
+                     </property>
+                    </item>
+                    <item row="3" column="2">
+                     <property name="text">
+                      <string>not required for v0.1</string>
+                     </property>
+                    </item>
+                   </widget>
+                  </item>
+                 </layout>
+                </widget>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+            <widget class="QWidget" name="inspectorPage">
+             <layout class="QVBoxLayout" name="inspectorPageLayout">
+              <property name="leftMargin">
+               <number>0</number>
+              </property>
+              <property name="topMargin">
+               <number>0</number>
+              </property>
+              <property name="rightMargin">
+               <number>0</number>
+              </property>
+              <property name="bottomMargin">
+               <number>0</number>
+              </property>
+              <item>
+               <widget class="QTabWidget" name="inspectorTabs">
+                <property name="currentIndex">
+                 <number>0</number>
+                </property>
+                <widget class="QWidget" name="processLookupTab">
+                 <attribute name="title">
+                  <string>Process Lookup</string>
+                 </attribute>
+                 <layout class="QVBoxLayout" name="processLookupLayout">
+                  <property name="spacing">
+                   <number>10</number>
+                  </property>
+                  <property name="leftMargin">
+                   <number>16</number>
+                  </property>
+                  <property name="topMargin">
+                   <number>16</number>
+                  </property>
+                  <property name="rightMargin">
+                   <number>16</number>
+                  </property>
+                  <property name="bottomMargin">
+                   <number>16</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="inspectInputLabel">
+                    <property name="text">
+                     <string>PID</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <layout class="QHBoxLayout" name="inspectInputRowLayout">
+                    <item>
+                     <widget class="QLineEdit" name="inspectInputLineEdit"/>
+                    </item>
+                    <item>
+                     <widget class="QPushButton" name="inspectButton">
+                      <property name="text">
+                       <string>Inspect</string>
+                      </property>
+                     </widget>
+                    </item>
+                   </layout>
+                  </item>
+                  <item>
+                   <widget class="QPlainTextEdit" name="inspectOutputTextEdit">
+                    <property name="font">
+                     <font>
+                      <family>Monospace</family>
+                     </font>
+                    </property>
+                    <property name="plainText">
+                     <string>Inspection output will appear here.</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="inspectCommandHintLabel">
+                    <property name="role" stdset="0">
+                     <string>hint</string>
+                    </property>
+                    <property name="text">
+                     <string>omni inspect &lt;pid&gt;</string>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </widget>
+                <widget class="QWidget" name="explanationsTab">
+                 <attribute name="title">
+                  <string>Explanations</string>
+                 </attribute>
+                 <layout class="QGridLayout" name="explanationsLayout">
+                  <property name="leftMargin">
+                   <number>16</number>
+                  </property>
+                  <property name="topMargin">
+                   <number>16</number>
+                  </property>
+                  <property name="rightMargin">
+                   <number>16</number>
+                  </property>
+                  <property name="bottomMargin">
+                   <number>16</number>
+                  </property>
+                  <property name="horizontalSpacing">
+                   <number>12</number>
+                  </property>
+                  <property name="verticalSpacing">
+                   <number>12</number>
+                  </property>
+                  <item row="0" column="0">
+                   <widget class="QFrame" name="processExplanationCard">
+                    <property name="card" stdset="0">
+                     <bool>true</bool>
+                    </property>
+                    <layout class="QVBoxLayout" name="processExplanationLayout">
+                     <item>
+                      <widget class="QLabel" name="processExplanationTitleLabel">
+                       <property name="role" stdset="0">
+                        <string>cardTitle</string>
+                       </property>
+                       <property name="text">
+                        <string>What is a process?</string>
+                       </property>
+                      </widget>
+                     </item>
+                     <item>
+                      <widget class="QLabel" name="processExplanationBodyLabel">
+                       <property name="text">
+                        <string>A process is a running program. It uses memory, CPU time, and other system resources while it works.</string>
+                       </property>
+                       <property name="wordWrap">
+                        <bool>true</bool>
+                       </property>
+                      </widget>
+                     </item>
+                    </layout>
+                   </widget>
+                  </item>
+                  <item row="0" column="1">
+                   <widget class="QFrame" name="serviceExplanationCard">
+                    <property name="card" stdset="0">
+                     <bool>true</bool>
+                    </property>
+                    <layout class="QVBoxLayout" name="serviceExplanationLayout">
+                     <item>
+                      <widget class="QLabel" name="serviceExplanationTitleLabel">
+                       <property name="role" stdset="0">
+                        <string>cardTitle</string>
+                       </property>
+                       <property name="text">
+                        <string>What is a service?</string>
+                       </property>
+                      </widget>
+                     </item>
+                     <item>
+                      <widget class="QLabel" name="serviceExplanationBodyLabel">
+                       <property name="text">
+                        <string>A service is a background program that supports the system, such as networking, login, or printing.</string>
+                       </property>
+                       <property name="wordWrap">
+                        <bool>true</bool>
+                       </property>
+                      </widget>
+                     </item>
+                    </layout>
+                   </widget>
+                  </item>
+                  <item row="1" column="0">
+                   <widget class="QFrame" name="startedByExplanationCard">
+                    <property name="card" stdset="0">
+                     <bool>true</bool>
+                    </property>
+                    <layout class="QVBoxLayout" name="startedByExplanationLayout">
+                     <item>
+                      <widget class="QLabel" name="startedByExplanationTitleLabel">
+                       <property name="role" stdset="0">
+                        <string>cardTitle</string>
+                       </property>
+                       <property name="text">
+                        <string>What does "started by" mean?</string>
+                       </property>
+                      </widget>
+                     </item>
+                     <item>
+                      <widget class="QLabel" name="startedByExplanationBodyLabel">
+                       <property name="text">
+                        <string>It points to the parent process or service that launched the item being inspected.</string>
+                       </property>
+                       <property name="wordWrap">
+                        <bool>true</bool>
+                       </property>
+                      </widget>
+                     </item>
+                    </layout>
+                   </widget>
+                  </item>
+                  <item row="1" column="1">
+                   <widget class="QFrame" name="trustExplanationCard">
+                    <property name="card" stdset="0">
+                     <bool>true</bool>
+                    </property>
+                    <layout class="QVBoxLayout" name="trustExplanationLayout">
+                     <item>
+                      <widget class="QLabel" name="trustExplanationTitleLabel">
+                       <property name="role" stdset="0">
+                        <string>cardTitle</string>
+                       </property>
+                       <property name="text">
+                        <string>What does "trust" mean?</string>
+                       </property>
+                      </widget>
+                     </item>
+                     <item>
+                      <widget class="QLabel" name="trustExplanationBodyLabel">
+                       <property name="text">
+                        <string>Trust describes where the executable lives, such as a system path, user home path, or temporary path to inspect carefully.</string>
+                       </property>
+                       <property name="wordWrap">
+                        <bool>true</bool>
+                       </property>
+                      </widget>
+                     </item>
+                    </layout>
+                   </widget>
+                  </item>
+                 </layout>
+                </widget>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+            <widget class="QWidget" name="networkPage">
+             <layout class="QVBoxLayout" name="networkPageLayout">
+              <property name="leftMargin">
+               <number>0</number>
+              </property>
+              <property name="topMargin">
+               <number>0</number>
+              </property>
+              <property name="rightMargin">
+               <number>0</number>
+              </property>
+              <property name="bottomMargin">
+               <number>0</number>
+              </property>
+              <item>
+               <widget class="QTabWidget" name="networkTabs">
+                <property name="currentIndex">
+                 <number>0</number>
+                </property>
+                <widget class="QWidget" name="networkStatusTab">
+                 <attribute name="title">
+                  <string>Status</string>
+                 </attribute>
+                 <layout class="QVBoxLayout" name="networkStatusLayout">
+                  <property name="spacing">
+                   <number>14</number>
+                  </property>
+                  <property name="leftMargin">
+                   <number>16</number>
+                  </property>
+                  <property name="topMargin">
+                   <number>16</number>
+                  </property>
+                  <property name="rightMargin">
+                   <number>16</number>
+                  </property>
+                  <property name="bottomMargin">
+                   <number>16</number>
+                  </property>
+                  <item>
+                   <layout class="QGridLayout" name="networkStatusGrid">
+                    <property name="horizontalSpacing">
+                     <number>12</number>
+                    </property>
+                    <property name="verticalSpacing">
+                     <number>12</number>
+                    </property>
+                    <item row="0" column="0">
+                     <widget class="QFrame" name="networkBackendCard">
+                      <property name="card" stdset="0">
+                       <bool>true</bool>
+                      </property>
+                      <layout class="QVBoxLayout" name="networkBackendLayout">
+                       <item>
+                        <widget class="QLabel" name="networkBackendTitleLabel">
+                         <property name="role" stdset="0">
+                          <string>cardTitle</string>
+                         </property>
+                         <property name="text">
+                          <string>Backend</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QLabel" name="networkBackendValueLabel">
+                         <property name="role" stdset="0">
+                          <string>cardValue</string>
+                         </property>
+                         <property name="text">
+                          <string>NetworkManager</string>
+                         </property>
+                        </widget>
+                       </item>
+                      </layout>
+                     </widget>
+                    </item>
+                    <item row="0" column="1">
+                     <widget class="QFrame" name="ethernetStatusCard">
+                      <property name="card" stdset="0">
+                       <bool>true</bool>
+                      </property>
+                      <layout class="QVBoxLayout" name="ethernetStatusLayout">
+                       <item>
+                        <widget class="QLabel" name="ethernetStatusTitleLabel">
+                         <property name="role" stdset="0">
+                          <string>cardTitle</string>
+                         </property>
+                         <property name="text">
+                          <string>Ethernet</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QLabel" name="ethernetStatusValueLabel">
+                         <property name="role" stdset="0">
+                          <string>cardValue</string>
+                         </property>
+                         <property name="text">
+                          <string>Unavailable</string>
+                         </property>
+                        </widget>
+                       </item>
+                      </layout>
+                     </widget>
+                    </item>
+                    <item row="1" column="0">
+                     <widget class="QFrame" name="wifiStatusCard">
+                      <property name="card" stdset="0">
+                       <bool>true</bool>
+                      </property>
+                      <layout class="QVBoxLayout" name="wifiStatusLayout">
+                       <item>
+                        <widget class="QLabel" name="wifiStatusTitleLabel">
+                         <property name="role" stdset="0">
+                          <string>cardTitle</string>
+                         </property>
+                         <property name="text">
+                          <string>Wi-Fi</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QLabel" name="wifiStatusValueLabel">
+                         <property name="role" stdset="0">
+                          <string>cardValue</string>
+                         </property>
+                         <property name="text">
+                          <string>Unavailable</string>
+                         </property>
+                        </widget>
+                       </item>
+                      </layout>
+                     </widget>
+                    </item>
+                    <item row="1" column="1">
+                     <widget class="QFrame" name="activeConnectionCard">
+                      <property name="card" stdset="0">
+                       <bool>true</bool>
+                      </property>
+                      <layout class="QVBoxLayout" name="activeConnectionLayout">
+                       <item>
+                        <widget class="QLabel" name="activeConnectionTitleLabel">
+                         <property name="role" stdset="0">
+                          <string>cardTitle</string>
+                         </property>
+                         <property name="text">
+                          <string>Active connection</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QLabel" name="activeConnectionValueLabel">
+                         <property name="role" stdset="0">
+                          <string>cardValue</string>
+                         </property>
+                         <property name="text">
+                          <string>Unavailable</string>
+                         </property>
+                        </widget>
+                       </item>
+                      </layout>
+                     </widget>
+                    </item>
+                   </layout>
+                  </item>
+                  <item>
+                   <layout class="QHBoxLayout" name="networkStatusActionLayout">
+                    <item>
+                     <widget class="QPushButton" name="networkRefreshButton">
+                      <property name="text">
+                       <string>Refresh network status</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLabel" name="networkCommandHintLabel">
+                      <property name="role" stdset="0">
+                       <string>hint</string>
+                      </property>
+                      <property name="text">
+                       <string>nmcli device status</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <spacer name="networkStatusActionSpacer">
+                      <property name="orientation">
+                       <enum>Qt::Horizontal</enum>
+                      </property>
+                      <property name="sizeHint" stdset="0">
+                       <size>
+                        <width>40</width>
+                        <height>20</height>
+                       </size>
+                      </property>
+                     </spacer>
+                    </item>
+                   </layout>
+                  </item>
+                  <item>
+                   <spacer name="networkStatusSpacer">
+                    <property name="orientation">
+                     <enum>Qt::Vertical</enum>
+                    </property>
+                    <property name="sizeHint" stdset="0">
+                     <size>
+                      <width>20</width>
+                      <height>40</height>
+                     </size>
+                    </property>
+                   </spacer>
+                  </item>
+                 </layout>
+                </widget>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+            <widget class="QWidget" name="aboutPage">
+             <layout class="QVBoxLayout" name="aboutPageLayout">
+              <property name="leftMargin">
+               <number>0</number>
+              </property>
+              <property name="topMargin">
+               <number>0</number>
+              </property>
+              <property name="rightMargin">
+               <number>0</number>
+              </property>
+              <property name="bottomMargin">
+               <number>0</number>
+              </property>
+              <item>
+               <widget class="QTabWidget" name="aboutTabs">
+                <property name="currentIndex">
+                 <number>0</number>
+                </property>
+                <widget class="QWidget" name="aboutOmniTab">
+                 <attribute name="title">
+                  <string>About Omni</string>
+                 </attribute>
+                 <layout class="QVBoxLayout" name="aboutOmniLayout">
+                  <property name="spacing">
+                   <number>14</number>
+                  </property>
+                  <property name="leftMargin">
+                   <number>16</number>
+                  </property>
+                  <property name="topMargin">
+                   <number>16</number>
+                  </property>
+                  <property name="rightMargin">
+                   <number>16</number>
+                  </property>
+                  <property name="bottomMargin">
+                   <number>16</number>
+                  </property>
+                  <item>
+                   <layout class="QHBoxLayout" name="aboutBrandLayout">
+                    <property name="spacing">
+                     <number>14</number>
+                    </property>
+                    <item>
+                     <widget class="QLabel" name="aboutLogoLabel">
+                      <property name="minimumSize">
+                       <size>
+                        <width>56</width>
+                        <height>56</height>
+                       </size>
+                      </property>
+                      <property name="maximumSize">
+                       <size>
+                        <width>56</width>
+                        <height>56</height>
+                       </size>
+                      </property>
+                      <property name="pixmap">
+                       <pixmap>omni-o-emblem-burgundy.svg</pixmap>
+                      </property>
+                      <property name="scaledContents">
+                       <bool>true</bool>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <layout class="QVBoxLayout" name="aboutBrandTextLayout">
+                      <property name="spacing">
+                       <number>4</number>
+                      </property>
+                      <item>
+                       <widget class="QLabel" name="aboutHeadingLabel">
+                        <property name="role" stdset="0">
+                         <string>sectionHeading</string>
+                        </property>
+                        <property name="text">
+                         <string>Omni OS</string>
+                        </property>
+                       </widget>
+                      </item>
+                      <item>
+                       <widget class="QLabel" name="aboutDescriptionLabel">
+                        <property name="text">
+                         <string>A lightweight operating system environment for older machines, built around transparency, usability, and resource-conscious design.</string>
+                        </property>
+                        <property name="wordWrap">
+                         <bool>true</bool>
+                        </property>
+                       </widget>
+                      </item>
+                     </layout>
+                    </item>
+                   </layout>
+                  </item>
+                  <item>
+                   <widget class="QFrame" name="aboutVersionCard">
+                    <property name="card" stdset="0">
+                     <bool>true</bool>
+                    </property>
+                    <layout class="QGridLayout" name="aboutVersionGrid">
+                     <item row="0" column="0">
+                      <widget class="QLabel" name="aboutVersionTitleLabel">
+                       <property name="role" stdset="0">
+                        <string>cardTitle</string>
+                       </property>
+                       <property name="text">
+                        <string>Version</string>
+                       </property>
+                      </widget>
+                     </item>
+                     <item row="0" column="1">
+                      <widget class="QLabel" name="aboutVersionValueLabel">
+                       <property name="role" stdset="0">
+                        <string>cardValue</string>
+                       </property>
+                       <property name="text">
+                        <string>Omni CLI v0.1</string>
+                       </property>
+                      </widget>
+                     </item>
+                     <item row="1" column="0">
+                      <widget class="QLabel" name="aboutBaseTitleLabel">
+                       <property name="role" stdset="0">
+                        <string>cardTitle</string>
+                       </property>
+                       <property name="text">
+                        <string>Base</string>
+                       </property>
+                      </widget>
+                     </item>
+                     <item row="1" column="1">
+                      <widget class="QLabel" name="aboutBaseValueLabel">
+                       <property name="role" stdset="0">
+                        <string>cardValue</string>
+                       </property>
+                       <property name="text">
+                        <string>Debian 12 i386</string>
+                       </property>
+                      </widget>
+                     </item>
+                    </layout>
+                   </widget>
+                  </item>
+                  <item>
+                   <spacer name="aboutOmniSpacer">
+                    <property name="orientation">
+                     <enum>Qt::Vertical</enum>
+                    </property>
+                    <property name="sizeHint" stdset="0">
+                     <size>
+                      <width>20</width>
+                      <height>40</height>
+                     </size>
+                    </property>
+                   </spacer>
+                  </item>
+                 </layout>
+                </widget>
+                <widget class="QWidget" name="projectNotesTab">
+                 <attribute name="title">
+                  <string>Project Notes</string>
+                 </attribute>
+                 <layout class="QVBoxLayout" name="projectNotesLayout">
+                  <property name="spacing">
+                   <number>8</number>
+                  </property>
+                  <property name="leftMargin">
+                   <number>16</number>
+                  </property>
+                  <property name="topMargin">
+                   <number>16</number>
+                  </property>
+                  <property name="rightMargin">
+                   <number>16</number>
+                  </property>
+                  <property name="bottomMargin">
+                   <number>16</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="projectNoteHardwareLabel">
+                    <property name="text">
+                     <string>- Target hardware: old x86 machines</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="projectNoteRamLabel">
+                    <property name="text">
+                     <string>- Recommended RAM: 1-2 GB</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="projectNoteDesktopLabel">
+                    <property name="text">
+                     <string>- Desktop: XFCE-based Omni Desktop</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="projectNoteBackendLabel">
+                    <property name="text">
+                     <string>- Backend utilities: C-first where possible</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="projectNoteControlCenterLabel">
+                    <property name="text">
+                     <string>- Control Center: PyQt frontend calling lightweight tools</string>
+                    </property>
+                    <property name="wordWrap">
+                     <bool>true</bool>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="projectNotePhaseLabel">
+                    <property name="text">
+                     <string>- Current phase: v0.1 system integration</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <spacer name="projectNotesSpacer">
+                    <property name="orientation">
+                     <enum>Qt::Vertical</enum>
+                    </property>
+                    <property name="sizeHint" stdset="0">
+                     <size>
+                      <width>20</width>
+                      <height>40</height>
+                     </size>
+                    </property>
+                   </spacer>
+                  </item>
+                 </layout>
+                </widget>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

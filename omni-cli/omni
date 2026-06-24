@@ -1,0 +1,125 @@
+#!/usr/bin/env bash
+set -e
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+
+DEV_INSPECT="$PROJECT_ROOT/omni-utils/omni-inspect/omni-inspect"
+SYSTEM_INSPECT="$(command -v omni-inspect || true)"
+
+find_inspect() {
+    if [ -x "$DEV_INSPECT" ]; then
+        echo "$DEV_INSPECT"
+        return 0
+    fi
+
+    if [ -n "$SYSTEM_INSPECT" ] && [ -x "$SYSTEM_INSPECT" ]; then
+        echo "$SYSTEM_INSPECT"
+        return 0
+    fi
+
+    echo "Error: omni-inspect was not found or is not executable." >&2
+    echo "Hint: build it with: cd omni-utils/omni-inspect && make" >&2
+    return 1
+}
+
+run_admin() {
+    if [ "$(id -u)" -eq 0 ]; then
+        "$@"
+    else
+        echo "Omni needs administrator permission for this action."
+        sudo "$@"
+    fi
+}
+
+case "$1" in
+    update)
+        echo "Omni will refresh the package list."
+        run_admin apt update
+        ;;
+
+    upgrade)
+        echo "Omni will upgrade installed packages."
+        run_admin apt upgrade
+        ;;
+
+    install)
+        shift
+
+        if [ "$#" -eq 0 ]; then
+            echo "Usage: omni install <package>"
+            exit 1
+        fi
+
+        echo "Omni will install: $*"
+        run_admin apt install "$@"
+        ;;
+
+    remove)
+        shift
+
+        if [ "$#" -eq 0 ]; then
+            echo "Usage: omni remove <package>"
+            exit 1
+        fi
+
+        echo "Omni will remove: $*"
+        run_admin apt remove "$@"
+        ;;
+
+    version)
+        echo "Omni CLI v0.1"
+        ;;
+
+    inspect)
+        if [ -z "$2" ]; then
+            echo "Usage: omni inspect <pid>"
+            exit 1
+        fi
+
+        PID="$2"
+        INSPECT_BIN="$(find_inspect)"
+
+        # If the PID is not numeric, let omni-inspect handle the proper error message.
+        case "$PID" in
+            ''|*[!0-9]*)
+                "$INSPECT_BIN" "$PID"
+                exit $?
+                ;;
+        esac
+
+        # If the process does not exist, let omni-inspect report it cleanly.
+        if [ ! -d "/proc/$PID" ]; then
+            "$INSPECT_BIN" "$PID"
+            exit $?
+        fi
+
+        CURRENT_UID="$(id -u)"
+        TARGET_UID="$(stat -c '%u' "/proc/$PID" 2>/dev/null || echo "$CURRENT_UID")"
+
+        if [ "$CURRENT_UID" -ne 0 ] && [ "$TARGET_UID" != "$CURRENT_UID" ]; then
+            run_admin "$INSPECT_BIN" "$PID"
+        else
+            "$INSPECT_BIN" "$PID"
+        fi
+        ;;
+
+    help|-h|--help|"")
+        echo "Omni CLI"
+        echo
+        echo "Usage:"
+        echo "  omni help                 Show this help message"
+        echo "  omni version              Show Omni CLI version"
+        echo "  omni inspect <pid>        Inspect a running process"
+        echo "  omni update               Refresh package list"
+        echo "  omni upgrade              Upgrade installed packages"
+        echo "  omni install <package>    Install a package"
+        echo "  omni remove <package>     Remove a package"
+        ;;
+
+    *)
+        echo "Unknown command: $1"
+        echo "Run: omni help"
+        exit 1
+        ;;
+esac
