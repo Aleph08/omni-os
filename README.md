@@ -1,5 +1,7 @@
 # Omni OS
 
+Author: Marwa
+
 Omni OS is a lightweight Debian i386-based operating system project designed for old or low-resource computers.
 
 The project focuses on building a complete, usable, and installable system around a stable Debian base, a lightweight XFCE desktop, and a small set of custom Omni tools.
